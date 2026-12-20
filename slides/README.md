@@ -1,6 +1,6 @@
 # DevOps & Git for LabVIEW Development — GDevCon ANZ slides
 
-A 16-slide [reveal.js](https://revealjs.com) deck with [Mermaid](https://mermaid.js.org) diagrams. Every dependency
+A 19-slide [reveal.js](https://revealjs.com) deck with [Mermaid](https://mermaid.js.org) diagrams. Every dependency
 is vendored under `vendor/`, so the deck runs **100% offline**: no CDN, no web fonts, no build step.
 
 ## Run it
@@ -41,7 +41,7 @@ The notes page follows the deck in two ways; use whichever works in your setup.
    - when the number changes, build the string `showSlide(` + number + `)` and run it on the **notes** control.
      The notes page highlights that slide and scrolls to it.
 
-   This only uses documented control methods, so it works from disk or from GitHub Pages. Not yet verified in LabVIEW.
+   This only uses documented control methods, so it works from disk or from GitHub Pages. Not yet tested in LabVIEW.
 
 ## Embedding in LabVIEW (Web Browser control)
 
