@@ -1,0 +1,4 @@
+# Needs a signed-in Discord account
+^https://discord\.com/
+# Local preview servers in the README
+^http://localhost

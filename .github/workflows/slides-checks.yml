@@ -1,0 +1,60 @@
+name: Check slides
+
+# Runs on every pull request into develop or main. The three jobs have no
+# dependencies on each other, so GitHub Actions runs them in parallel and
+# each one reports as its own check on the pull request.
+
+on:
+  pull_request:
+    branches: [develop, main]
+    paths:
+      - "slides/**"
+      - "README.md"
+      - ".htmlvalidate.json"
+      - ".lycheeignore"
+      - ".github/workflows/slides-checks.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: slides-checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  html:
+    name: HTML is valid
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validate slides/index.html and slides/notes.html
+        run: npx --yes html-validate@9 slides/index.html slides/notes.html
+
+  local-links:
+    name: Local links and assets resolve
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check links between repo files (offline)
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: --offline --no-progress 'slides/*.html' README.md slides/README.md
+          fail: true
+
+  external-links:
+    name: External links respond (advisory)
+    runs-on: ubuntu-latest
+    # External sites can block CI runners or be briefly down, so this job
+    # reports broken links without blocking the merge.
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check Learn more and README links
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: --no-progress --max-retries 2 --accept 200,206,429 'slides/*.html' README.md slides/README.md
+          fail: true
