@@ -1,0 +1,7 @@
+# Needs a signed-in Discord account
+^https://discord\.com/
+# Local preview servers in the README
+^http://localhost
+# NI's knowledge base sends an incomplete certificate chain that CI runners
+# reject; the page opens normally in a browser
+^https://knowledge\.ni\.com/

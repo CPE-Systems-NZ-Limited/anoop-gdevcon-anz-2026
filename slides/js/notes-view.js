@@ -160,5 +160,15 @@
       try { var saved = JSON.parse(window.localStorage.getItem(SYNC_KEY)); if (saved) start = saved.h; } catch (e) { /* none */ }
     }
     if (start !== null) showSlide(start);
+
+    // The first scroll runs before the web fonts load. When they swap in, text reflows and the card can end
+    // up under the sticky header (seen on narrow windows), so scroll to the current card again once layout settles.
+    function refollow() {
+      if (current < 0 || (followBox && !followBox.checked)) return;
+      cards[current].style.scrollMarginTop = (barEl.offsetHeight + 8) + 'px';
+      cards[current].scrollIntoView({ block: 'start', behavior: 'auto' });
+    }
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(refollow);
+    window.addEventListener('load', refollow);
   });
 })();
