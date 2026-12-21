@@ -5,7 +5,16 @@
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>DevOps &amp; Git for LabVIEW Development · GDevCon ANZ</title>
-  <meta name="description" content="GDevCon ANZ talk: DevOps & Git for LabVIEW Development">
+  <meta name="description" content="Slides and speaker notes from Anoop Nandakumar's GDevCon ANZ #3 talk (Melbourne, October 2026): Git, Git Flow and DevOps practices for LabVIEW and TestStand teams.">
+  <meta name="author" content="Anoop Nandakumar, CPE Systems NZ">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="DevOps &amp; Git for LabVIEW Development · GDevCon ANZ #3">
+  <meta property="og:description" content="Git, Git Flow and DevOps practices for LabVIEW and TestStand teams. Slides, speaker notes and live demos from GDevCon ANZ #3, Melbourne, October 2026.">
+  <meta property="og:url" content="https://cpe-systems-nz-limited.github.io/anoop-gdevcon-anz-2026/">
+  <meta property="og:image" content="https://cpe-systems-nz-limited.github.io/anoop-gdevcon-anz-2026/img/social-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="vendor/reveal/reset.css">
   <link rel="stylesheet" href="vendor/reveal/reveal.css">
@@ -18,7 +27,7 @@
   <div class="slides">
 
     <!-- ===================== PART 1 · THE BINARY MYTH ===================== -->
-    <section class="title-slide" data-act="Part 1 · The Binary Myth">
+    <section class="title-slide" data-act="Introduction">
       <div class="split">
         <div class="split-main">
           <p class="kicker">GDevCon ANZ #3 · 28 October 2026</p>
@@ -34,7 +43,7 @@
       <aside class="notes"><p><strong>Opening — show of hands:</strong> Who has ever fixed the same bug twice because the earlier fix went missing? Pause, acknowledge the hands, and connect this to a familiar problem rather than a new tool.</p><p><strong>Audience thought:</strong> I'm comfortable with what I'm doing. Why change? This is about making changes recoverable, understandable and safe to share, not telling experienced developers to start again. If this feels like another tool to learn, or something you have already tried, your existing experience still matters.</p><p><strong>Bridge:</strong> First, a little context on the experience behind this presentation.</p>Post-lunch slot: get people moving early. Point out that this deck is running live inside a LabVIEW Web Browser Front Panel Control (demo_Web Browser Front Panel Control.vi).</aside>
       <div class="learn-more-links" hidden>
         <a href="https://github.com/CPE-Systems-NZ-Limited/anoop-gdevcon-anz-2026">Talk repo: slides &amp; demos (GitHub)</a>
-        <a href="https://github.com/CPE-Systems-NZ-Limited/anoop-gdevcon-anz-2026/tree/develop/slides">How these slides run offline &amp; inside LabVIEW</a>
+        <a href="https://github.com/CPE-Systems-NZ-Limited/anoop-gdevcon-anz-2026/tree/main/slides">How these slides run offline &amp; inside LabVIEW</a>
       </div>
     </section>
 
@@ -421,13 +430,13 @@ builds/</code></pre>
         </div>
       </div>
       <p class="demo-tag">Live demo · Compare VI Improvements · Comparison Reports from CLI</p>
-      <aside class="notes">Demo Station: 2025 Q1 Features → Compare VI Improvements, then 2025 Q3 Features → Comparison Reports from CLI. GitHub / Azure DevOps PR pages only show "binary file changed"; the visual diff happens in LabVIEW, or as a CLI-generated report attached by CI. Check exact feature wording against NI release notes.</aside>
+      <aside class="notes">Demo Station: 2025 Q1 Features → Compare VI Improvements, then 2025 Q3 Features → Comparison Reports from CLI. GitHub / Azure DevOps PR pages only show "binary file changed"; the visual diff happens in LabVIEW, or as a CLI-generated report attached by CI.</aside>
       <div class="learn-more-links" hidden>
         <a href="https://www.ni.com/docs/en-US/bundle/labview/page/comparing-vis.html">NI: Comparing VIs</a>
         <a href="https://www.ni.com/docs/en-US/bundle/labview/page/merging-vis.html">NI: Merging VIs</a>
         <a href="https://www.ni.com/docs/en-US/bundle/labview/page/running-operations-using-the-command-line-interface-for-labview.html">NI: LabVIEW command-line interface</a>
-        <a href="https://github.com/CPE-Systems-NZ-Limited/anoop-gdevcon-anz-2026/tree/develop/LabVIEW%20Demo%20Station/Demos/2025%20Q1%20Features/Compare%20VI%20Improvements">Demo: Compare VI Improvements</a>
-        <a href="https://github.com/CPE-Systems-NZ-Limited/anoop-gdevcon-anz-2026/tree/develop/LabVIEW%20Demo%20Station/Demos/2025%20Q3%20Features/Comparison%20Reports%20from%20CLI">Demo: Comparison Reports from CLI</a>
+        <a href="https://github.com/CPE-Systems-NZ-Limited/anoop-gdevcon-anz-2026/tree/main/LabVIEW%20Demo%20Station/Demos/2025%20Q1%20Features/Compare%20VI%20Improvements">Demo: Compare VI Improvements</a>
+        <a href="https://github.com/CPE-Systems-NZ-Limited/anoop-gdevcon-anz-2026/tree/main/LabVIEW%20Demo%20Station/Demos/2025%20Q3%20Features/Comparison%20Reports%20from%20CLI">Demo: Comparison Reports from CLI</a>
       </div>
     </section>
 
@@ -436,12 +445,13 @@ builds/</code></pre>
       <p class="lead small">Native sequence-file versioning — no external wrapper hacks</p>
       <ul class="big-list">
         <li>Source control from inside the Sequence Editor</li>
-        <li>Commit, branch and view history without leaving TestStand</li>
+        <li>Clone, branch, commit, push / pull and merge without leaving TestStand</li>
+        <li>Compare files and resolve conflicts with the diff / merge tool set per file type</li>
         <li>Sequence files and LabVIEW code modules in one repository</li>
         <li>One workflow for test code and product code</li>
       </ul>
       <p class="demo-tag">Live demo</p>
-      <aside class="notes"><p><strong>Thought trigger:</strong> I didn't know TestStand had a Git pane or Git integration.</p><p><strong>Demo cue:</strong> Show the supported actions in the installed Sequence Editor and connect them to the same repository, history and review concepts. Demonstrate only capabilities confirmed in that version; do not infer support for every Git operation from the presence of the pane.</p><p><strong>Bridge:</strong> The tools are available; how do we introduce them into an existing project?</p>Check feature wording against the TestStand 2025 release notes before the talk.</aside>
+      <aside class="notes"><p><strong>Thought trigger:</strong> I didn't know TestStand had a Git pane or Git integration.</p><p><strong>Demo cue:</strong> Show the supported actions in the installed Sequence Editor and connect them to the same repository, history and review concepts. Demonstrate only capabilities confirmed in that version; do not infer support for every Git operation from the presence of the pane.</p><p><strong>Bridge:</strong> The tools are available; how do we introduce them into an existing project?</p></aside>
       <div class="learn-more-links" hidden>
         <a href="https://www.ni.com/docs/en-US/bundle/teststand-api-ref/page/tsref/git-pane.html">NI: TestStand Sequence Editor Git pane</a>
       </div>
@@ -487,8 +497,8 @@ builds/</code></pre>
       <aside class="notes">Run demo_Web Browser Front Panel Control.vi from the Demo Station (2026 Q1 Features). Show the deck loading from slides/index.html, then from GitHub Pages. Switch to a feature branch in SourceTree/GitKraken, reload, show the change, switch back.</aside>
       <div class="learn-more-links" hidden>
         <a href="https://github.com/dnattinger/labview-demo-station">Darren Nattinger: labview-demo-station</a>
-        <a href="https://github.com/CPE-Systems-NZ-Limited/anoop-gdevcon-anz-2026/tree/develop/LabVIEW%20Demo%20Station/Demos/2026%20Q1%20Features/Web%20Browser%20Front%20Panel%20Control">Demo: Web Browser Front Panel Control</a>
-        <a href="https://github.com/CPE-Systems-NZ-Limited/anoop-gdevcon-anz-2026/tree/develop/slides">How these slides are built &amp; hosted</a>
+        <a href="https://github.com/CPE-Systems-NZ-Limited/anoop-gdevcon-anz-2026/tree/main/LabVIEW%20Demo%20Station/Demos/2026%20Q1%20Features/Web%20Browser%20Front%20Panel%20Control">Demo: Web Browser Front Panel Control</a>
+        <a href="https://github.com/CPE-Systems-NZ-Limited/anoop-gdevcon-anz-2026/tree/main/slides">How these slides are built &amp; hosted</a>
         <a href="https://www.ni.com/docs/en-US/bundle/labview/page/web-browser-control.html">NI: Web Browser control</a>
         <a href="https://www.ni.com/docs/en-US/bundle/labview-api-ref/page/properties-and-methods/vi-server/generic/gobject/control/webbrowser.html">NI: WebBrowser control properties &amp; methods</a>
         <a href="https://knowledge.ni.com/KnowledgeArticleDetails?id=kA0VU000000Bwn30AC">NI: Web Browser control FAQ</a>
@@ -562,7 +572,7 @@ builds/</code></pre>
         <li>Protect <code>master</code>: every change through a reviewed PR</li>
         <li>Branch every change from <code>develop</code>; tag releases <code>vX.Y.Z</code></li>
       </ul>
-      <p class="cta">Clone it now — link dropped in the <strong>GDevCon ANZ Discord</strong><br><a id="repo-link" href="https://github.com/CPE-Systems-NZ-Limited/anoop-gdevcon-anz-2026">github.com/CPE-Systems-NZ-Limited/anoop-gdevcon-anz-2026</a></p>
+      <p class="cta">Slides, notes and demos — clone or browse the repo<br><a id="repo-link" href="https://github.com/CPE-Systems-NZ-Limited/anoop-gdevcon-anz-2026">github.com/CPE-Systems-NZ-Limited/anoop-gdevcon-anz-2026</a></p>
       <aside class="notes"><p><strong>Reflection cue:</strong> What is one thing you could improve in your workflow next week? Pause for thought; no further show of hands is needed.</p><p><strong>Two starting points:</strong> If this is new, begin with a small repository, a useful commit message and a recoverable change. If you already know these tools, improve one review, traceability link or repeatable check. You do not need a new platform to improve a practice.</p><p><strong>Bridge:</strong> Let's use the remaining time for what is unclear, or what you would challenge.</p>Discord drop: post the repo link in the GDevCon ANZ Discord now so people can clone during Q&amp;A.</aside>
       <div class="learn-more-links" hidden>
         <a href="https://github.com/CPE-Systems-NZ-Limited/anoop-gdevcon-anz-2026">Talk repo on GitHub</a>
